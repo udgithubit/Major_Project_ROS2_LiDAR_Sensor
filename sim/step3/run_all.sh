@@ -4,6 +4,8 @@
 # Logs: /tmp/thermal_lidar_logs/*.log   Set START_THERMAL_VIEW=1 to also publish /thermal_camera/vis for RViz.
 source /opt/ros/humble/setup.bash
 DIR="$(cd "$(dirname "$0")" && pwd)"
+WORLD="${WORLD:-bpearl_world.sdf}"     # e.g. WORLD=bpearl_lepton_world.sdf
+HFOV="${HFOV:-1.047}"                  # thermal camera horizontal FOV in rad (Lepton 3.5: 0.9948)
 STEP2="$DIR/../step2"
 LOG=/tmp/thermal_lidar_logs
 mkdir -p "$LOG"
@@ -17,7 +19,7 @@ pkill -f static_transform_publisher 2>/dev/null; pkill -f thermal_view.py 2>/dev
 sleep 2
 
 echo "[1/4] starting Gazebo world (server only)..."
-ign gazebo -r -s "$DIR/bpearl_world.sdf" > "$LOG/world.log" 2>&1 &
+ign gazebo -r -s "$DIR/$WORLD" > "$LOG/world.log" 2>&1 &
 PIDS+=($!)
 for i in $(seq 1 120); do
   if ign topic -l 2>/dev/null | grep -q "/bpearl/points"; then break; fi
@@ -44,7 +46,7 @@ if [ "${START_THERMAL_VIEW:-0}" = "1" ]; then
 fi
 
 echo "[4/4] starting fusion node..."
-(cd "$STEP2" && python3 fusion_node.py --cloud-topic /bpearl/points --lidar-rpy 0 1.5708 0 --output-frame rig > "$LOG/fusion.log" 2>&1) &
+(cd "$STEP2" && python3 fusion_node.py --hfov "$HFOV" --cloud-topic /bpearl/points --lidar-rpy 0 1.5708 0 --output-frame rig > "$LOG/fusion.log" 2>&1) &
 PIDS+=($!)
 
 echo "      starting object detection (clustering) node..."

@@ -2,7 +2,8 @@
 # One-command demo. Run in PLAIN WSL (prompt unmona_2@LAPTOP), not inside the container:
 #     bash ~/Major_Project_ROS2_LiDAR_Sensor/sim/step3/start_demo.sh
 # Restarts the container, starts world + bridge + fusion + object detection in the background, waits for the result,
-# then opens RViz with demo.rviz. Closing RViz (or Ctrl+C here) stops everything.
+# then opens RViz with demo.rviz.
+# Lepton-like camera (160x120, 57 deg):  WORLD=bpearl_lepton_world.sdf HFOV=0.9948 bash start_demo.sh Closing RViz (or Ctrl+C here) stops everything.
 C=robotics_essentials_ros2
 STEP3=/home/user/exercises_ws/src/thermal_lidar_sim/step3      # path INSIDE the container
 
@@ -28,7 +29,7 @@ sleep 3
 docker exec "$C" bash -c "rm -rf /tmp/thermal_lidar_logs"
 
 echo "[2/4] Starting the pipeline in the background (this takes 1-2 minutes)..."
-docker exec -d "$C" bash -c "START_THERMAL_VIEW=1 bash $STEP3/run_all.sh > /tmp/run_all.out 2>&1"
+docker exec -d "$C" bash -c "START_THERMAL_VIEW=1 WORLD=${WORLD:-bpearl_world.sdf} HFOV=${HFOV:-1.047} bash $STEP3/run_all.sh > /tmp/run_all.out 2>&1"
 
 echo "[3/4] Waiting for the first result..."
 ok=0

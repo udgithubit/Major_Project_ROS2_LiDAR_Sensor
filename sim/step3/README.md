@@ -40,3 +40,9 @@ Then, in a second container terminal: `source /opt/ros/humble/setup.bash && rviz
 It logs a table every 2 s and publishes boxes + labels on `/fusion/objects` (RViz: Add -> By topic -> /fusion/objects -> MarkerArray).
 Offline test: `python3 ../step2/test_cluster_lib.py`.
 Expected in the simulation: 2 persons (person_a, person_b), warm_object (warm_box), hot_object (heater), object (cold box).
+
+## Step 3b: Lepton 3.5-like thermal camera (the module that was ordered)
+`bpearl_lepton_world.sdf` is the same scene with the thermal camera set to the FLIR Lepton 3.5 (160x120 pixels, 57 deg
+horizontal FOV = 0.9948 rad, about 9 Hz). Run it with
+`WORLD=bpearl_lepton_world.sdf HFOV=0.9948 bash ~/exercises_ws/src/thermal_lidar_sim/step3/run_all.sh`
+(or the same variables in front of `start_demo.sh`). Not yet run; compare the number of points inside the thermal view with the 60 deg / 320x240 camera.
