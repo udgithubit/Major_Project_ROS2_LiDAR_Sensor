@@ -2,8 +2,8 @@
 # One-command demo. Run in PLAIN WSL (prompt unmona_2@LAPTOP), not inside the container:
 #     bash ~/Major_Project_ROS2_LiDAR_Sensor/sim/step3/start_demo.sh
 # Restarts the container, starts world + bridge + fusion + object detection in the background, waits for the result,
-# then opens RViz with demo.rviz.
-# Lepton-like camera (160x120, 57 deg):  WORLD=bpearl_lepton_world.sdf HFOV=0.9948 bash start_demo.sh Closing RViz (or Ctrl+C here) stops everything.
+# then opens RViz with demo.rviz. Closing RViz (or Ctrl+C here) stops everything.
+# Lepton-like camera (160x120, 57 deg):  WORLD=bpearl_lepton_world.sdf HFOV=0.9948 bash start_demo.sh
 C=robotics_essentials_ros2
 STEP3=/home/user/exercises_ws/src/thermal_lidar_sim/step3      # path INSIDE the container
 
