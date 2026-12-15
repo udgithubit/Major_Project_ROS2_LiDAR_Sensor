@@ -30,6 +30,8 @@ assert len(top) == 10, len(top)
 assert all(abs(t['rng'] - 2.0) < 0.3 for t in top), [t['rng'] for t in top]
 assert all(t['n'] > 300 for t in top)
 assert 1.0 < np.median([t['zhi'] - t['zlo'] for t in top]) < 1.4
+from analyse_bag import person_like
+assert all(person_like(t) for t in top)
 # empty room against itself must give nothing
 res2, _, _ = analyse(bg_frames, [noisy(walls(6000)) for _ in range(5)])
 assert sum(len(cl) for _, cl in res2) == 0, [len(cl) for _, cl in res2]

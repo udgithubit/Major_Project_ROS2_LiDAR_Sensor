@@ -121,24 +121,39 @@ def analyse(bg_frames, frames, voxel=0.15, min_frac=0.3, rmin=0.5, rmax=12.0, ce
     return results, n_bg, fg_last
 
 
+def person_like(d):
+    """Rough person shape in the sensor frame (height extent, width); temperature is not available for the LiDAR alone."""
+    return d['n'] >= 100 and 0.2 <= d['width'] <= 1.0 and 0.4 <= (d['zhi'] - d['zlo']) <= 2.2
+
+
+def table(cl, k=8):
+    print("   #  points  range(m) bearing(deg)  z low..high (m)  width(m)  person-like")
+    for i, d in enumerate(cl[:k]):
+        print(f"  {i+1:2d}  {d['n']:6d}  {d['rng']:7.2f}  {d['bearing']:10.1f}   {d['zlo']:5.2f}..{d['zhi']:5.2f}    {d['width']:6.2f}    {'yes' if person_like(d) else ''}")
+
+
 def summarise(results, expected=None, tol=0.5):
     tops = [cl[0] for _, cl in results if cl]
     print(f"frames analysed: {len(results)}; frames with at least one object: {len(tops)}")
     if not tops:
         print("No object found. Check that the person stood in front of the sensor and the empty recording is correct.")
         return
-    q = lambda key: np.array([t[key] for t in tops])
     print(f"foreground points per frame (median): {int(np.median([n for n, _ in results]))}")
-    print(f"largest object: points median {int(np.median(q('n')))}; "
-          f"range median {np.median(q('rng')):.2f} m (min {q('rng').min():.2f}, max {q('rng').max():.2f}); "
-          f"bearing median {np.median(q('bearing')):.1f} deg")
-    print(f"                height range of the object (sensor frame z): {np.median(q('zlo')):.2f} .. {np.median(q('zhi')):.2f} m "
-          f"(extent {np.median(q('zhi') - q('zlo')):.2f} m); width {np.median(q('width')):.2f} m")
+    print(f"objects per frame (median): {int(np.median([len(cl) for _, cl in results]))}")
+    mid = results[len(results) // 2][1]
+    print("objects in the middle frame, largest first:")
+    table(mid)
     if expected is not None:
-        ok = int((np.abs(q('rng') - expected) <= tol).sum())
-        print(f"frames where the largest object is within {tol} m of the expected {expected} m: {ok} of {len(tops)}")
-    others = sum(len(cl) - 1 for _, cl in results if cl)
-    print(f"other objects (not the largest), total over all frames: {others}")
+        near = [[d for d in cl if abs(d['rng'] - expected) <= tol] for _, cl in results]
+        has = sum(1 for n in near if n)
+        has_p = sum(1 for n in near if any(person_like(d) for d in n))
+        print(f"frames with any object within {tol} m of the expected {expected} m: {has} of {len(results)}; "
+              f"with a person-like one: {has_p}")
+        best = [max(n, key=lambda d: d['n']) for n in near if n]
+        if best:
+            q = lambda key: np.array([t[key] for t in best])
+            print(f"the object nearest the expected distance: range {np.median(q('rng')):.2f} m, bearing {np.median(q('bearing')):.1f} deg, "
+                  f"points {int(np.median(q('n')))}, z {np.median(q('zlo')):.2f}..{np.median(q('zhi')):.2f} m, width {np.median(q('width')):.2f} m")
 
 
 def main():
