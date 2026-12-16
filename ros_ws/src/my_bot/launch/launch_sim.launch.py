@@ -1,12 +1,22 @@
 import os
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.substitutions import LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
     package_name = 'my_bot'
+    pkg_share = get_package_share_directory(package_name)
+
+    # World file for Gazebo. Override with: world:=/path/to/file.world
+    world = LaunchConfiguration('world')
+    declare_world = DeclareLaunchArgument(
+        'world',
+        default_value=os.path.join(pkg_share, 'worlds', 'obstacle.world'),
+        description='Full path to the Gazebo world file to load'
+    )
 
     rsp = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -19,6 +29,7 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(
             os.path.join(get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')
         ),
+        launch_arguments={'world': world}.items()
     )
 
     spawn_entity = TimerAction(
@@ -33,4 +44,4 @@ def generate_launch_description():
         ]
     )
 
-    return LaunchDescription([rsp, gazebo, spawn_entity])
+    return LaunchDescription([declare_world, rsp, gazebo, spawn_entity])

@@ -26,18 +26,35 @@ This work has been published in IEEE Xplore:
 ## 🛠️ Setup & Installation
 1. **Clone the Repo:**
 ```bash
-   git clone https://github.com/muditmehta07/major-project.git
+   git clone https://github.com/udgithubit/Major_Project_ROS2_LiDAR_Sensor.git
+   cd Major_Project_ROS2_LiDAR_Sensor
 ```
-2. **Run Installer:**
+2. **Install ROS packages** (ROS 2 Humble already installed):
 ```bash
-   chmod +x install.sh
-   ./install.sh
+   sudo rosdep init   # first time only
+   rosdep update
+   rosdep install --from-paths ros_ws/src --ignore-src -y
 ```
+   `./install.sh` restores the full package list from the original development machine instead.
 3. **Build & Source:**
 ```bash
    cd ros_ws
    colcon build --symlink-install
    source install/setup.bash
+```
+4. **Run:** see `info.txt` for the terminal-by-terminal run steps.
+
+### Workspace layout
+```
+ros_ws/
+  src/my_bot/           ROS 2 package (ament_cmake)
+    description/        robot URDF/xacro (chassis, LiDAR, camera, Gazebo plugins)
+    launch/             launch_sim.launch.py (Gazebo + robot), rsp.launch.py
+    config/             slam_toolbox params, controllers, RViz configs
+    worlds/             obstacle.world, obstacle2.world
+    map/                saved occupancy map (my_map.yaml/.pgm)
+  *.sh                  helper scripts (launch, slam, rosbridge, web video, teleop)
+dashboard/              React + Vite web dashboard (src/, public/)
 ```
 
 ## 👥 Project Contributors

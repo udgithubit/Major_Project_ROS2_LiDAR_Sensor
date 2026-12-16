@@ -1,27 +1,45 @@
-TERMINAL 1
+HOW TO RUN (ROS 2 Humble + Gazebo Classic on Ubuntu 22.04)
+
+FIRST TIME: BUILD
 
 ```bash
-./launch.sh
+cd ros_ws
+./clean_install.sh
 ```
 
-TERMINAL 2
+TERMINAL 1: simulation (Gazebo + robot)
 
 ```bash
-source /opt/ros/humble/setup.bash
-ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+cd ros_ws
+./launch.sh                    # or: ./launch.sh obstacle2.world
 ```
 
-TERMINAL 3
+TERMINAL 2: SLAM mapping (optional)
 
 ```bash
-source /opt/ros/humble/setup.bash
-ros2 run web_video_server web_video_server
+cd ros_ws
+./slam.sh
 ```
 
-TERMINAL 4
+TERMINAL 3: rosbridge (for the dashboard)
 
 ```bash
-cd ~/major-project/ros-ui-react
+cd ros_ws
+./rosbridge.sh
+```
+
+TERMINAL 4: camera stream
+
+```bash
+cd ros_ws
+./webvideo.sh
+```
+
+TERMINAL 5: dashboard
+
+```bash
+cd dashboard
+npm install                    # first time only
 npm run dev
 ```
 

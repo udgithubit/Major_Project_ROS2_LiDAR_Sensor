@@ -21,7 +21,7 @@ if(BUILD_TESTING)
 endif()
 
 install(
-  DIRECTORY config description launch worlds
+  DIRECTORY config description launch map worlds
   DESTINATION share/${PROJECT_NAME}
 )
 
