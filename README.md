@@ -1,5 +1,5 @@
 # Localization and Mapping of Autonomous Robots using Thermal-LiDAR Fusion
-[![ROS2 Humble](https://img.shields.io/badge/ROS2-Humble-blue)](https://docs.ros.org/en/humble/index.html)
+[![ROS2 Jazzy](https://img.shields.io/badge/ROS2-Jazzy-blue)](https://docs.ros.org/en/jazzy/index.html)
 [![Gazebo](https://img.shields.io/badge/Simulator-Gazebo-orange)](https://gazebosim.org/)
 [![SLAM](https://img.shields.io/badge/Algorithm-SLAM%20Toolbox-green)](https://github.com/SteveMacenski/slam_toolbox)
 
@@ -26,18 +26,35 @@ This work has been published in IEEE Xplore:
 ## 🛠️ Setup & Installation
 1. **Clone the Repo:**
 ```bash
-   git clone https://github.com/muditmehta07/major-project.git
+   git clone https://github.com/udgithubit/Major_Project_ROS2_LiDAR_Sensor.git
+   cd Major_Project_ROS2_LiDAR_Sensor
 ```
-2. **Run Installer:**
+2. **Install ROS packages** (Ubuntu 24.04 with ROS 2 Jazzy already installed; Gazebo Harmonic comes with `ros-jazzy-ros-gz`):
 ```bash
-   chmod +x install.sh
-   ./install.sh
+   sudo apt install -y ros-jazzy-ros-gz ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server ros-jazzy-rosbridge-server ros-jazzy-web-video-server ros-jazzy-teleop-twist-keyboard python3-colcon-common-extensions
 ```
+   Or let rosdep read them from `package.xml`: `rosdep install --from-paths ros_ws/src --ignore-src -y`.
+   (`./install.sh` restores the package list of the original Ubuntu 22.04 / ROS 2 Humble machine and is not needed.)
 3. **Build & Source:**
 ```bash
    cd ros_ws
    colcon build --symlink-install
    source install/setup.bash
+```
+4. **Run:** see `info.txt` for the terminal-by-terminal run steps.
+
+### Workspace layout
+```
+ros_ws/
+  src/my_bot/           ROS 2 package (ament_cmake)
+    description/        robot URDF/xacro (chassis, LiDAR, camera, Gazebo plugins)
+    launch/             launch_sim.launch.py (Gazebo Harmonic + robot + ROS bridge), rsp.launch.py
+    config/             gz_bridge.yaml (Gazebo<->ROS topics), slam_toolbox params, RViz configs
+    models/             supermarket_rack mesh used by the worlds
+    worlds/             obstacle.world, obstacle2.world
+    map/                saved occupancy map (my_map.yaml/.pgm)
+  *.sh                  helper scripts (launch, slam, rosbridge, web video, teleop)
+dashboard/              React + Vite web dashboard (src/, public/)
 ```
 
 ## 👥 Project Contributors

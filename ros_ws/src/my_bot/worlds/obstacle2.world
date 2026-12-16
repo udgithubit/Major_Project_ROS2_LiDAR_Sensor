@@ -1,0 +1,374 @@
+<?xml version='1.0'?>
+<sdf version="1.9">
+  <world name="default">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <model name="ground_plane">
+      <static>1</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <contact>
+              <collide_bitmask>65535</collide_bitmask>
+              <ode />
+            </contact>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode />
+              </torsional>
+            </friction>
+            <bounce />
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic" />
+    <physics type="ignored" name="1ms">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <wind />
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <light name="user_point_light_0" type="point">
+      <pose>-4.57145 -6.56409 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name="user_point_light_1" type="point">
+      <pose>6.11239 3.89955 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name="user_point_light_2" type="point">
+      <pose>-7.29688 7.40666 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name="user_point_light_3" type="point">
+      <pose>5.81499 -5.71791 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <model name="Untitled_clone_clone">
+      <model name="rack">
+        <link name="base_link">
+          <inertial>
+            <pose>0 0.102784 -0.917318 0 -0 0</pose>
+            <mass>910.918</mass>
+            <inertia>
+              <ixx>250.063</ixx>
+              <ixy>2.53768e-14</ixy>
+              <ixz>9.01471e-14</ixz>
+              <iyy>885.929</iyy>
+              <iyz>9.52421</iyz>
+              <izz>685.987</izz>
+            </inertia>
+          </inertial>
+          <collision name="base_link_collision">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+            <max_contacts>10</max_contacts>
+            <surface>
+              <contact>
+                <ode />
+              </contact>
+              <bounce />
+              <friction>
+                <torsional>
+                  <ode />
+                </torsional>
+                <ode />
+              </friction>
+            </surface>
+          </collision>
+          <visual name="base_link_visual">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <self_collide>0</self_collide>
+          <enable_wind>0</enable_wind>
+          <kinematic>0</kinematic>
+        </link>
+        <pose>-1e-06 -5e-06 0 0 -0 0</pose>
+      </model>
+      <static>1</static>
+      <allow_auto_disable>1</allow_auto_disable>
+      <pose>5.69159 -3.047 1.73165 0 0 -3.13194</pose>
+    </model>
+    <model name="Untitled_clone_0">
+      <model name="rack">
+        <link name="base_link">
+          <inertial>
+            <pose>0 0.102784 -0.917318 0 -0 0</pose>
+            <mass>910.918</mass>
+            <inertia>
+              <ixx>250.063</ixx>
+              <ixy>2.53768e-14</ixy>
+              <ixz>9.01471e-14</ixz>
+              <iyy>885.929</iyy>
+              <iyz>9.52421</iyz>
+              <izz>685.987</izz>
+            </inertia>
+          </inertial>
+          <collision name="base_link_collision">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+            <max_contacts>10</max_contacts>
+            <surface>
+              <contact>
+                <ode />
+              </contact>
+              <bounce />
+              <friction>
+                <torsional>
+                  <ode />
+                </torsional>
+                <ode />
+              </friction>
+            </surface>
+          </collision>
+          <visual name="base_link_visual">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <self_collide>0</self_collide>
+          <enable_wind>0</enable_wind>
+          <kinematic>0</kinematic>
+        </link>
+        <pose>-1e-06 -5e-06 0 0 -0 0</pose>
+      </model>
+      <static>1</static>
+      <allow_auto_disable>1</allow_auto_disable>
+      <pose>5.68701 -2.94805 1.73165 0 -0 0</pose>
+    </model>
+    <model name="Untitled_clone_clone_clone">
+      <model name="rack">
+        <link name="base_link">
+          <inertial>
+            <pose>0 0.102784 -0.917318 0 -0 0</pose>
+            <mass>910.918</mass>
+            <inertia>
+              <ixx>250.063</ixx>
+              <ixy>2.53768e-14</ixy>
+              <ixz>9.01471e-14</ixz>
+              <iyy>885.929</iyy>
+              <iyz>9.52421</iyz>
+              <izz>685.987</izz>
+            </inertia>
+          </inertial>
+          <collision name="base_link_collision">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+            <max_contacts>10</max_contacts>
+            <surface>
+              <contact>
+                <ode />
+              </contact>
+              <bounce />
+              <friction>
+                <torsional>
+                  <ode />
+                </torsional>
+                <ode />
+              </friction>
+            </surface>
+          </collision>
+          <visual name="base_link_visual">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <self_collide>0</self_collide>
+          <enable_wind>0</enable_wind>
+          <kinematic>0</kinematic>
+        </link>
+        <pose>-1e-06 -5e-06 0 0 -0 0</pose>
+      </model>
+      <static>1</static>
+      <allow_auto_disable>1</allow_auto_disable>
+      <pose>5.34396 10.5993 1.74 2e-06 -0 -3.13138</pose>
+    </model>
+    <model name="Untitled_clone_clone_clone_clone">
+      <model name="rack">
+        <link name="base_link">
+          <inertial>
+            <pose>0 0.102784 -0.917318 0 -0 0</pose>
+            <mass>910.918</mass>
+            <inertia>
+              <ixx>250.063</ixx>
+              <ixy>2.53768e-14</ixy>
+              <ixz>9.01471e-14</ixz>
+              <iyy>885.929</iyy>
+              <iyz>9.52421</iyz>
+              <izz>685.987</izz>
+            </inertia>
+          </inertial>
+          <collision name="base_link_collision">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+            <max_contacts>10</max_contacts>
+            <surface>
+              <contact>
+                <ode />
+              </contact>
+              <bounce />
+              <friction>
+                <torsional>
+                  <ode />
+                </torsional>
+                <ode />
+              </friction>
+            </surface>
+          </collision>
+          <visual name="base_link_visual">
+            <pose>0 0 0 0 -0 0</pose>
+            <geometry>
+              <mesh>
+                <scale>1 1 1</scale>
+                <uri>model://supermarket_rack/meshes/base_link.STL</uri>
+              </mesh>
+            </geometry>
+          </visual>
+          <self_collide>0</self_collide>
+          <enable_wind>0</enable_wind>
+          <kinematic>0</kinematic>
+        </link>
+        <pose>-1e-06 -5e-06 0 0 -0 0</pose>
+      </model>
+      <static>1</static>
+      <allow_auto_disable>1</allow_auto_disable>
+      <pose>2.17448 10.6021 1.73999 0 5e-06 -3.13163</pose>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,8 @@
+# ROS 2 build output
+ros_ws/build/
+ros_ws/install/
+ros_ws/log/
+# Python / Node
+__pycache__/
+node_modules/
+dashboard/dist/
