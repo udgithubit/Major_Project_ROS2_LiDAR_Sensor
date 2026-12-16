@@ -1,8 +1,9 @@
-HOW TO RUN (ROS 2 Humble + Gazebo Classic on Ubuntu 22.04)
+HOW TO RUN (ROS 2 Jazzy + Gazebo Harmonic on Ubuntu 24.04)
 
 FIRST TIME: BUILD
 
 ```bash
+source /opt/ros/jazzy/setup.bash
 cd ros_ws
 ./clean_install.sh
 ```
@@ -14,28 +15,35 @@ cd ros_ws
 ./launch.sh                    # or: ./launch.sh obstacle2.world
 ```
 
-TERMINAL 2: SLAM mapping (optional)
+TERMINAL 2: drive the robot with the keyboard (i, j, l, comma)
+
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
+
+TERMINAL 3: SLAM mapping (optional)
 
 ```bash
 cd ros_ws
 ./slam.sh
 ```
 
-TERMINAL 3: rosbridge (for the dashboard)
+TERMINAL 4: rosbridge (for the dashboard)
 
 ```bash
 cd ros_ws
 ./rosbridge.sh
 ```
 
-TERMINAL 4: camera stream
+TERMINAL 5: camera stream
 
 ```bash
 cd ros_ws
 ./webvideo.sh
 ```
 
-TERMINAL 5: dashboard
+TERMINAL 6: dashboard
 
 ```bash
 cd dashboard

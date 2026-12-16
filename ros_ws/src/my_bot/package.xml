@@ -3,7 +3,7 @@
 <package format="3">
   <name>my_bot</name>
   <version>0.0.0</version>
-  <description>Differential-drive robot with LiDAR and camera for Gazebo simulation, SLAM and localization</description>
+  <description>Differential-drive robot with LiDAR and camera for Gazebo Harmonic simulation (ROS 2 Jazzy), SLAM and localization</description>
   <maintainer email="my_email@email.com">MY NAME</maintainer>
   <license>Apache-2.0</license>
 
@@ -11,8 +11,8 @@
 
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>xacro</exec_depend>
-  <exec_depend>gazebo_ros</exec_depend>
-  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>slam_toolbox</exec_depend>
   <exec_depend>nav2_map_server</exec_depend>
   <exec_depend>rviz2</exec_depend>
