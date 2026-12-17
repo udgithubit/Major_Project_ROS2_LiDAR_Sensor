@@ -167,6 +167,7 @@ def main():
     ap.add_argument('--png', default=None, help='save a top-down picture of the foreground points of the last frame')
     ap.add_argument('--min-range', type=float, default=0.5, help='ignore everything closer than this (m), e.g. 1.2 to skip a laptop next to the sensor')
     ap.add_argument('--max-range', type=float, default=12.0)
+    ap.add_argument('--frames', action='store_true', help='also list the biggest objects of every frame')
     a = ap.parse_args()
     print("reading the empty room ...")
     bg_frames = read_bag(a.background, a.topic, a.step, a.max_frames)
@@ -177,6 +178,11 @@ def main():
     results, n_bg, fg_last = analyse(bg_frames, frames, rmin=a.min_range, rmax=a.max_range)
     print(f"background voxels: {n_bg}")
     summarise(results, a.expected)
+    if a.frames:
+        print("per frame: (range m, bearing deg, points) of objects with at least 40 points, largest 3")
+        for i, (_, cl) in enumerate(results):
+            objs = [f"({d['rng']:.1f} m, {d['bearing']:.0f} deg, {d['n']})" for d in cl if d['n'] >= 40][:3]
+            print(f"  frame {i:2d}: " + (", ".join(objs) if objs else "-"))
     if a.png:
         try:
             import matplotlib
