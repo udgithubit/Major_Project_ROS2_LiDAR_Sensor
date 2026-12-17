@@ -165,6 +165,8 @@ def main():
     ap.add_argument('--max-frames', type=int, default=60)
     ap.add_argument('--expected', type=float, default=None, help='distance of the person in metres')
     ap.add_argument('--png', default=None, help='save a top-down picture of the foreground points of the last frame')
+    ap.add_argument('--min-range', type=float, default=0.5, help='ignore everything closer than this (m), e.g. 1.2 to skip a laptop next to the sensor')
+    ap.add_argument('--max-range', type=float, default=12.0)
     a = ap.parse_args()
     print("reading the empty room ...")
     bg_frames = read_bag(a.background, a.topic, a.step, a.max_frames)
@@ -172,7 +174,7 @@ def main():
     frames = read_bag(a.bag, a.topic, a.step, a.max_frames)
     if not bg_frames or not frames:
         raise SystemExit("no point clouds read; check the bag folders and the topic name")
-    results, n_bg, fg_last = analyse(bg_frames, frames)
+    results, n_bg, fg_last = analyse(bg_frames, frames, rmin=a.min_range, rmax=a.max_range)
     print(f"background voxels: {n_bg}")
     summarise(results, a.expected)
     if a.png:
